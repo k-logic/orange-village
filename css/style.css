@@ -32,10 +32,12 @@
 /* ============================
    Scroll Animation
    ============================ */
+/* Durations kept short enough that a fast scroll never lands on a
+   still-invisible (blank-looking) section, while staying gentle. */
 .fade-in {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 1.4s ease, transform 1.4s ease;
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
 .fade-in.is-visible {
@@ -44,7 +46,7 @@
 }
 
 .point-row.fade-in {
-  transition: opacity 2s ease, transform 2s ease;
+  transition: opacity 1.2s ease, transform 1.2s ease;
 }
 
 /* ============================
@@ -106,6 +108,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .section {
   padding: 80px 0;
+}
+
+/* Keeps a Japanese phrase on one line so narrow screens break between
+   phrases instead of mid-word (e.g. 「貸別｜荘」). */
+.nowrap {
+  white-space: nowrap;
 }
 
 .section--beige {

@@ -173,7 +173,8 @@ document.addEventListener('DOMContentLoaded', function () {
       + '</nav>'
       + '</div>'
       + '<div class="footer__bottom">'
-      + 'Copyright &copy; 2023 orange-villa All Rights Reserved.'
+      // End year follows the current date so the notice never goes stale.
+      + 'Copyright &copy; 2023-' + new Date().getFullYear() + ' orange-villa All Rights Reserved.'
       + '</div>'
       + '</div>';
   }
