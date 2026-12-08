@@ -71,25 +71,27 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 5000);
   }
 
-  // Fireflies (hero section only — summer)
-  // Soft glowing dots that drift and twinkle. Pure CSS visuals; JS only seeds
-  // per-firefly randomness so no two share a path or blink rhythm.
+  // Snow (hero section only — winter)
+  // Soft white flakes that fall and sway. Pure CSS visuals; JS only seeds
+  // per-flake randomness (size, sway, speed) so the snowfall looks natural.
   var heroEl = document.querySelector('.hero');
   if (heroEl) {
-    var fireflyCount = 18;
-    for (var i = 0; i < fireflyCount; i++) {
-      var firefly = document.createElement('span');
-      firefly.className = 'firefly';
-      firefly.style.left = Math.random() * 100 + '%';
-      firefly.style.top = Math.random() * 100 + '%';
-      firefly.style.setProperty('--fly-x', (Math.random() * 240 - 120).toFixed(0) + 'px');
-      firefly.style.setProperty('--fly-y', (Math.random() * 200 - 100).toFixed(0) + 'px');
-      firefly.style.setProperty('--fly-duration', (7 + Math.random() * 8).toFixed(1) + 's');
-      firefly.style.setProperty('--glow-duration', (2.5 + Math.random() * 3).toFixed(1) + 's');
-      // Negative delays start each firefly mid-animation, so they're already
-      // spread out and blink out of sync on load instead of pulsing in unison.
-      firefly.style.animationDelay = '-' + (Math.random() * 10).toFixed(1) + 's, -' + (Math.random() * 5).toFixed(1) + 's';
-      heroEl.appendChild(firefly);
+    var snowCount = 40;
+    for (var i = 0; i < snowCount; i++) {
+      var flake = document.createElement('span');
+      var size = (3 + Math.random() * 5).toFixed(1) + 'px';
+      var duration = 8 + Math.random() * 10;
+      flake.className = 'snowflake';
+      flake.style.left = Math.random() * 100 + '%';
+      flake.style.width = size;
+      flake.style.height = size;
+      flake.style.setProperty('--snow-drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+      flake.style.setProperty('--snow-opacity', (0.5 + Math.random() * 0.5).toFixed(2));
+      flake.style.animationDuration = duration.toFixed(1) + 's';
+      // Negative delay starts each flake mid-fall, so the hero is already
+      // snowing on load instead of every flake dropping in from the top at once.
+      flake.style.animationDelay = '-' + (Math.random() * duration).toFixed(1) + 's';
+      heroEl.appendChild(flake);
     }
   }
 

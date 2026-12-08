@@ -339,9 +339,9 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: var(--header-height);
 }
 
-/* Darkening tint sits BELOW the fireflies (z-index 1 < .firefly z-index 2), so
-   dimming the background photo makes the glowing fireflies stand out rather than
-   dimming them too. Text legibility is handled by .hero__overlay above. */
+/* Darkening tint sits BELOW the seasonal effect (z-index 1 < .snowflake z-index 2),
+   so dimming the background photo makes the white snow stand out rather than
+   dimming it too. Text legibility is handled by .hero__overlay above. */
 .hero::before {
   content: '';
   position: absolute;
@@ -386,38 +386,32 @@ h1, h2, h3, h4, h5, h6 {
   pointer-events: none;
 }
 
-/* Fireflies (hero section only — summer) */
+/* Snow (hero section only — winter) */
 /* Kept on z-index 2, the same layer the sakura petals used: above the slider
-   images, below the bridge overlay and hero text. */
-.firefly {
+   images, below the bridge overlay and hero text. Size, --snow-drift,
+   --snow-opacity, duration and delay are set inline per flake by JS. */
+.snowflake {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  top: -10px;
   z-index: 2;
   border-radius: 50%;
   pointer-events: none;
-  opacity: 0;
-  /* Warm yellow-green core fading to transparent, plus a soft outer glow. */
-  background: radial-gradient(circle, #fbffc4 0%, #f4e96a 45%, rgba(180, 230, 90, 0) 72%);
-  box-shadow: 0 0 12px 3px rgba(246, 240, 130, 0.85);
-  will-change: transform, opacity;
-  /* Drift wanders back and forth (alternate); glow twinkles independently. */
-  animation:
-    firefly-drift var(--fly-duration) ease-in-out infinite alternate,
-    firefly-glow var(--glow-duration) ease-in-out infinite;
+  opacity: var(--snow-opacity);
+  /* Solid white core softening at the edge, plus a faint glow. */
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.85) 55%, rgba(255, 255, 255, 0) 100%);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+  will-change: top, transform;
+  animation: snow-fall linear infinite;
 }
 
-@keyframes firefly-drift {
-  from { transform: translate(0, 0); }
-  to   { transform: translate(var(--fly-x), var(--fly-y)); }
-}
-
-@keyframes firefly-glow {
-  0%   { opacity: 0; }
-  25%  { opacity: 1; }
-  50%  { opacity: 0.25; }
-  75%  { opacity: 0.9; }
-  100% { opacity: 0; }
+/* `top` carries the fall (a % of the hero's height, so it fits any viewport);
+   translateX adds a gentle side-to-side sway along the way. */
+@keyframes snow-fall {
+  0%   { top: -10px; transform: translateX(0); }
+  25%  { transform: translateX(calc(var(--snow-drift) * 0.5)); }
+  50%  { transform: translateX(calc(var(--snow-drift) * -0.3)); }
+  75%  { transform: translateX(calc(var(--snow-drift) * 0.8)); }
+  100% { top: 100%; transform: translateX(var(--snow-drift)); }
 }
 
 .hero__overlay {
@@ -427,7 +421,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   height: 100%;
   /* No background tint here — darkening moved to .hero::before, below the
-     fireflies. This layer only centers the hero text above the glow. */
+     seasonal effect. This layer only centers the hero text above it. */
   display: flex;
   align-items: center;
   justify-content: center;
