@@ -296,10 +296,10 @@ h2 {
    ============================ */
 .hero {
   position: relative;
-  height: calc(100vh - var(--header-height) - 130px);
-  height: calc(100svh - var(--header-height) - 130px);
-  min-height: 520px;
-  max-height: 860px;
+  height: 65vh;
+  height: 65svh;
+  min-height: 420px;
+  max-height: 580px;
   margin-top: var(--header-height);
   overflow: hidden;
   background: var(--color-green-light);
@@ -1025,9 +1025,9 @@ h2 {
 
 @media screen and (max-width: 768px) {
   .hero {
-    height: 78vh;
-    height: 78svh;
-    max-height: 700px;
+    height: 60vh;
+    height: 60svh;
+    max-height: 500px;
   }
 
   /* Portrait crop: hold the entrance sign in frame */
