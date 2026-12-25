@@ -58,34 +58,34 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero__slider">
-      <div class="hero__slide active">
-        <img src="./img/01/IMG_01.JPG" alt="オレンヂビラ湯河原">
-      </div>
-      <div class="hero__slide">
-        <img src="./img/01/IMG_02.JPG" alt="オレンヂビラ湯河原">
-      </div>
-      <div class="hero__slide">
-        <img src="./img/01/IMG_03.jpg" alt="オレンヂビラ湯河原">
-      </div>
-    </div>
-    <img src="./img/01/bridge1.png" alt="" class="hero__bridge" style="filter: contrast(0.95)">
-    <div class="hero__overlay">
-      <div class="hero__content">
-        <h2><span class="marker">大人数でもお得！</span><br>湯河原・真鶴を楽しもう！</h2>
+    <img class="hero__photo" src="./img/01/hero-entrance-2400.jpg"
+         srcset="./img/01/hero-entrance-1400.jpg 1400w, ./img/01/hero-entrance-2400.jpg 2400w"
+         sizes="(max-width: 768px) 240vw, 100vw"
+         width="2400" height="1595" alt="緑に囲まれたオレンヂビラの入口と看板" fetchpriority="high">
+    <div class="hero__content">
+      <div>
+        <h1><span class="marker">大人数でもお得！</span><br>湯河原・真鶴を楽しもう！</h1>
         <p><span class="nowrap">真鶴駅からも湯河原駅からも</span><span class="nowrap">車で約10分の貸別荘</span></p>
-        <a href="contact.html" class="btn btn--primary">ご予約はこちら</a>
       </div>
+      <a href="contact.html" class="btn btn--primary">ご予約はこちら</a>
     </div>
   </section>
 
+  <!-- Facts -->
+  <section class="facts">
+    <dl class="container">
+      <div><dt>貸別荘</dt><dd><b>10</b>棟</dd></div>
+      <div><dt>1棟の定員</dt><dd><b>1〜13</b>名</dd></div>
+      <div><dt>最寄り駅から車で</dt><dd>約<b>10</b>分</dd></div>
+      <div><dt>テニスコート</dt><dd><b>3</b>面</dd></div>
+    </dl>
+  </section>
+
   <!-- News -->
-  <section class="section section--white">
-    <div class="container">
-      <div class="section-title fade-in">
-        <div class="en">News</div>
-        <h2>お知らせ</h2>
-      </div>
+  <section class="section">
+    <div class="container split">
+      <h2>お知らせ</h2>
+      <div>
       <div class="news-list">
         <div class="news-item" id="news-price-update" style="display:none;">
           <a href="price.html">
@@ -94,10 +94,10 @@
           </a>
         </div>
         <div class="news-item">
-          <a href="#">
+          <div class="news-row">
             <span class="news-date">2026.03.14</span>
             <span class="news-text">ホームページのデザインを更新しました。</span>
-          </a>
+          </div>
         </div>
         <div class="news-item">
           <a href="tax.html">
@@ -106,10 +106,10 @@
           </a>
         </div>
         <div class="news-item">
-          <a href="#">
+          <div class="news-row">
             <span class="news-date">2021.05.04</span>
             <span class="news-text">ホームページを更新しました。</span>
-          </a>
+          </div>
         </div>
         <div class="news-item">
           <a href="tennis.html">
@@ -130,103 +130,107 @@
           </a>
         </div>
         <div class="news-item">
-          <a href="#">
+          <div class="news-row">
             <span class="news-date">2019.09.30</span>
             <span class="news-text">一部施設の休業について 鉄板焼食堂「山小屋」は、現在休業しております。</span>
-          </a>
+          </div>
         </div>
       </div>
       <button class="news-more" onclick="this.previousElementSibling.classList.add('is-open');this.style.display='none';">もっと見る</button>
+      </div>
     </div>
   </section>
 
-  <!-- About / Points -->
-  <section class="section section--orange-light">
+  <!-- Rooms -->
+  <section class="section section--tint">
     <div class="container">
-      <div class="section-title fade-in">
-        <div class="en">About</div>
-        <h2>オレンヂビラの魅力</h2>
+      <div class="lead fade-in">
+        <h2>畳の部屋で、<br>みんなでくつろぐ</h2>
+        <p>
+          大人数のグループ様、ご家族様に適した<span class="marker">リーズナブルな貸別荘スタイル</span>です。
+          真鶴半島で釣った魚は、その日にバーベキューで味わうことも、お部屋で調理することもできます。
+        </p>
       </div>
-      <p style="text-align:center; max-width:700px; margin:0 auto 48px; font-size:15px; line-height:2;">
-        貸別荘オレンヂビラは<span class="marker">真鶴駅からも湯河原駅からも車で約10分</span>！<br>
-        大人数のグループ様、ご家族様に適した<br>
-        <span class="marker">リーズナブルな貸別荘スタイル</span>となっております！<br>
-        真鶴半島で釣った魚はその日にバーベキューで味わうことも<br>
-        お部屋で調理することも可能です！<br>
-        <span class="marker">バーベキュー道具一式貸し出しあります</span>！
-      </p>
-      <div class="points-zigzag">
-        <div class="point-row fade-in">
-          <div class="point-row__img">
-            <img src="./img/01/TV01.png" alt="メディア出演" style="background:#fffaf5;">
-          </div>
-          <div class="point-row__body">
-            <span class="point-row__num">01</span>
-            <h3 class="point-row__title"><span class="marker">メディア出演！</span></h3>
-            <p>TVで紹介されました。テレビでも取り上げられた、自然あふれる貸別荘です。</p>
-          </div>
-        </div>
-        <div class="point-row point-row--reverse fade-in">
-          <div class="point-row__img">
-            <img src="./img/01/hana.jpg" alt="格安価格">
-          </div>
-          <div class="point-row__body">
-            <span class="point-row__num">02</span>
-            <h3 class="point-row__title"><span class="marker">格安価格！</span></h3>
-            <p>大人数でもお安い料金で宿泊可能です！1人あたり3,000円〜のリーズナブルな価格設定。人数が多いほどお得です。</p>
-          </div>
-        </div>
-        <div class="point-row fade-in">
-          <div class="point-row__img">
-            <img src="./img/01/bbq.jpg" alt="バーベキュー">
-          </div>
-          <div class="point-row__body">
-            <span class="point-row__num">03</span>
-            <h3 class="point-row__title"><span class="marker">野外バーベキュー可！</span></h3>
-            <p>機材道具一式レンタルできます！食材を持ち込んで、大自然の中でバーベキューを楽しめます。</p>
-          </div>
-        </div>
-        <div class="point-row point-row--reverse fade-in">
-          <div class="point-row__img">
-            <img src="./img/01/IMG_02.JPG" alt="観光スポット">
-          </div>
-          <div class="point-row__body">
-            <span class="point-row__num">04</span>
-            <h3 class="point-row__title"><span class="marker">観光スポット満載！</span></h3>
-            <p>湯河原と真鶴の海と自然を一緒に楽しめます！真鶴半島での釣りや温泉巡りもおすすめです。</p>
-            <div class="point-row__links">
-              <a href="https://www.yugawara.or.jp/sightseeing/" target="_blank" rel="noopener">湯河原の観光情報</a>
-              <a href="https://www.manazuru.net/" target="_blank" rel="noopener">真鶴の観光情報</a>
-            </div>
-          </div>
+      <div class="rooms fade-in">
+        <figure>
+          <img src="./img/01/部屋内装1.jpg" width="1280" height="851" loading="lazy" alt="座卓のある和室と、奥に続くもう一間">
+          <figcaption>お部屋タイプA</figcaption>
+        </figure>
+        <figure>
+          <img src="./img/01/部屋内装2.jpg" width="1280" height="851" loading="lazy" alt="大きな窓から緑が見える和室">
+          <figcaption>お部屋タイプB</figcaption>
+        </figure>
+      </div>
+      <a href="information.html" class="btn btn--outline">お部屋と設備を見る</a>
+    </div>
+  </section>
+
+  <!-- Price -->
+  <section class="section">
+    <div class="container price-lead fade-in">
+      <div>
+        <h2><span class="nowrap">人数分だけの、</span><span class="nowrap">わかりやすい料金</span></h2>
+        <p>オールシーズン同一料金です。宿泊税300円も含まれています。</p>
+        <a href="price.html" class="btn btn--outline">お部屋ごとの料金を見る</a>
+      </div>
+      <p class="price-lead__figure"><span>お一人様</span><b>4,000</b>円</p>
+    </div>
+  </section>
+
+  <!-- Things to do -->
+  <section class="section section--flush">
+    <div class="container">
+      <div class="feature fade-in">
+        <img src="./img/01/bbq.jpg" width="1280" height="851" loading="lazy" alt="貸し出し用のバーベキューグリルとテーブル、椅子">
+        <div>
+          <h2><span class="nowrap">食材だけ持って、</span><span class="nowrap">バーベキュー</span></h2>
+          <p><span class="marker">道具は一式レンタルできます</span>。食材を持ち込んで、大自然の中でお楽しみください。ご利用は3月〜10月、事前のご予約が必要です。</p>
+          <a href="bbq.html" class="link">バーベキューのご案内</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Cottage -->
-  <section class="section section--green">
+  <!-- Area -->
+  <section class="section section--tint">
     <div class="container">
-      <div class="section-title fade-in">
-        <div class="en" style="color:#2d5a16;">Cottage</div>
-        <h2>コテージ</h2>
-      </div>
-      <div class="cottage-grid">
-        <div class="cottage-card fade-in">
-          <img src="./img/01/部屋内装1.jpg" alt="お部屋タイプA">
-          <div class="cottage-card__body">
-            <p>お部屋タイプA</p>
-          </div>
-        </div>
-        <div class="cottage-card fade-in">
-          <img src="./img/01/部屋内装2.jpg" alt="お部屋タイプB">
-          <div class="cottage-card__body">
-            <p>お部屋タイプB</p>
+      <div class="lead fade-in">
+        <h2>海も梅林も温泉も、<br>すぐそこに</h2>
+        <div>
+          <p>湯河原と真鶴の海と自然を一緒に楽しめます。真鶴半島での釣りや温泉巡りもおすすめです。</p>
+          <div class="links">
+            <a href="https://www.yugawara.or.jp/sightseeing/" class="link" target="_blank" rel="noopener">湯河原の観光情報</a>
+            <a href="https://www.manazuru.net/" class="link" target="_blank" rel="noopener">真鶴の観光情報</a>
           </div>
         </div>
       </div>
-      <div style="text-align:center;">
-        <a href="information.html" class="btn btn--white">コテージ一覧を見る</a>
+      <div class="area fade-in">
+        <figure>
+          <img src="./img/area/manazuru-sea.jpg" width="1800" height="1350" loading="lazy" alt="湯河原の浜に寄せる波と、その先に延びる真鶴岬">
+          <figcaption>湯河原の海と真鶴岬</figcaption>
+        </figure>
+        <figure>
+          <img src="./img/area/makuyama-plum.jpg" width="1100" height="825" loading="lazy" alt="紅白の梅が咲く幕山公園の斜面">
+          <figcaption>幕山公園の梅林</figcaption>
+        </figure>
+        <figure>
+          <img src="./img/area/manyo-stream.jpg" width="1100" height="733" loading="lazy" alt="紅葉の枝がかかる万葉公園の渓流">
+          <figcaption>万葉公園の渓流</figcaption>
+        </figure>
+      </div>
+      <!-- CC BY 2.0 photos: the required attribution is on credits.html, linked from the footer -->
+    </div>
+  </section>
+
+  <!-- Media -->
+  <section class="section">
+    <div class="container">
+      <div class="feature feature--media fade-in">
+        <img src="./img/01/TV01.png" width="1000" height="800" loading="lazy" alt="テレビ番組でオレンヂビラが紹介された場面">
+        <div>
+          <h2>テレビで紹介されました</h2>
+          <p>「出川哲郎＆さまぁ〜ず三村 ポンコツおじさん旅に出る2」で、オレンヂビラ湯河原をロケ地として使用していただきました。</p>
+        </div>
       </div>
     </div>
   </section>

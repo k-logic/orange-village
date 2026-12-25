@@ -58,19 +58,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Hero slider (top page only)
-  var slides = document.querySelectorAll('.hero__slide');
-  if (slides.length > 1) {
-    var current = 0;
-    slides[0].classList.add('active');
-
-    setInterval(function () {
-      slides[current].classList.remove('active');
-      current = (current + 1) % slides.length;
-      slides[current].classList.add('active');
-    }, 5000);
-  }
-
   // Snow (hero section only — winter)
   // Soft white flakes that fall and sway. Pure CSS visuals; JS only seeds
   // per-flake randomness (size, sway, speed) so the snowfall looks natural.
@@ -99,9 +86,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var ctaEl = document.getElementById('shared-cta');
   if (ctaEl) {
     ctaEl.innerHTML = '<div class="container">'
-      + '<h2>ご予約・お問い合わせ</h2>'
-      + '<p>お電話にてご予約を承っております。お気軽にお問い合わせください。</p>'
-      + '<a href="contact.html" class="btn btn--primary">ご予約はこちら</a>'
+      + '<div><h2>ご予約はお電話で</h2>'
+      + '<p>ご宿泊もバーベキューも、お気軽にお問い合わせください。</p></div>'
+      + '<div><a href="tel:0465-63-1622" class="cta__tel">0465-63-1622</a>'
+      + '<a href="contact.html" class="link">ご予約・お問い合わせについて</a></div>'
       + '</div>';
   }
 
@@ -175,8 +163,19 @@ document.addEventListener('DOMContentLoaded', function () {
       + '<div class="footer__bottom">'
       // End year follows the current date so the notice never goes stale.
       + 'Copyright &copy; 2023-' + new Date().getFullYear() + ' orange-villa All Rights Reserved.'
+      + '<a href="credits.html">写真クレジット</a>'
       + '</div>'
       + '</div>';
+  }
+
+  // Floating buttons appear after scrolling, so they never cover the first screen
+  var floatingBtns = document.querySelector('.floating-btns');
+  if (floatingBtns) {
+    var toggleFloatingBtns = function () {
+      floatingBtns.classList.toggle('is-visible', window.scrollY > 300);
+    };
+    window.addEventListener('scroll', toggleFloatingBtns, { passive: true });
+    toggleFloatingBtns();
   }
 
   // Scroll to top
