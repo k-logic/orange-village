@@ -952,15 +952,6 @@ h2 {
   z-index: 100;
   display: flex;
   gap: 8px;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity var(--transition), visibility var(--transition);
-}
-
-/* Set by JS once the visitor has scrolled, so the first screen stays clear */
-.floating-btns.is-visible {
-  visibility: visible;
-  opacity: 1;
 }
 
 .floating-btns a {
@@ -979,7 +970,6 @@ h2 {
 }
 
 .floating-btns a:first-child {
-  display: none; /* wide screens always show the header's reservation button */
   background: var(--color-primary);
 }
 
@@ -1001,10 +991,6 @@ h2 {
 
   .hamburger {
     display: flex;
-  }
-
-  .floating-btns a:first-child {
-    display: grid;
   }
 
   .split,
@@ -1030,9 +1016,13 @@ h2 {
     max-height: 500px;
   }
 
-  /* Portrait crop: hold the entrance sign in frame */
+  /* Portrait crop: hold the entrance sign in frame. The photo is taller than
+     the hero and anchored to the bottom, which lifts the sign above the text. */
   .hero__photo {
-    object-position: 11% 50%;
+    top: auto;
+    bottom: 0;
+    height: 125%;
+    object-position: 13% 50%;
   }
 
   /* Sized so the 12-character second line always fits on one line */

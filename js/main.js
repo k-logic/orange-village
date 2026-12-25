@@ -168,16 +168,6 @@ document.addEventListener('DOMContentLoaded', function () {
       + '</div>';
   }
 
-  // Floating buttons appear after scrolling, so they never cover the first screen
-  var floatingBtns = document.querySelector('.floating-btns');
-  if (floatingBtns) {
-    var toggleFloatingBtns = function () {
-      floatingBtns.classList.toggle('is-visible', window.scrollY > 300);
-    };
-    window.addEventListener('scroll', toggleFloatingBtns, { passive: true });
-    toggleFloatingBtns();
-  }
-
   // Scroll to top
   var btnTop = document.querySelector('.btn-top');
   if (btnTop) {
